@@ -1,6 +1,7 @@
 import { createSignal, Show } from 'solid-js';
 import { Avatar, EWImage, Flex, Icon, LayoutHeader, Text, Title } from 'ew-solid-ui';
 import { seller } from '../store/shop';
+import { asset } from '../utils/asset';
 import SellerDetail from './SellerDetail';
 import SupportIcon from './SupportIcon';
 
@@ -38,7 +39,7 @@ export default function SellerHeader() {
             <Flex class="seller-header__title">
               <EWImage
                 class="seller-header__brand"
-                src="/assets/brand@3x.png"
+                src={asset('/assets/brand@3x.png')}
                 alt=""
                 width={30}
                 height={18}
@@ -66,7 +67,7 @@ export default function SellerHeader() {
         <Flex class="seller-header__bulletin">
           <EWImage
             class="seller-header__bulletin-icon"
-            src="/assets/bulletin@3x.png"
+            src={asset('/assets/bulletin@3x.png')}
             alt=""
             width={22}
             height={12}

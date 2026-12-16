@@ -1,16 +1,34 @@
 import { createStore, produce } from 'solid-js/store';
 import raw from '../data/data.json';
 import type { Food, GoodsGroup, Rating, Seller, ShopData } from '../types';
+import { asset } from '../utils/asset';
 import { flyBall } from '../utils/ball';
 
 const data = raw as unknown as ShopData;
 
-export const seller: Seller = data.seller;
-export const ratings: Rating[] = data.ratings;
+export const seller: Seller = {
+  ...data.seller,
+  avatar: asset(data.seller.avatar),
+  pics: data.seller.pics.map(asset),
+};
+
+export const ratings: Rating[] = data.ratings.map((rating) => ({
+  ...rating,
+  avatar: rating.avatar ? asset(rating.avatar) : undefined,
+}));
 
 const initialGoods: GoodsGroup[] = data.goods.map((group) => ({
   ...group,
-  foods: group.foods.map((food) => ({ ...food, count: 0 })),
+  foods: group.foods.map((food) => ({
+    ...food,
+    count: 0,
+    icon: asset(food.icon),
+    image: asset(food.image),
+    ratings: food.ratings.map((rating) => ({
+      ...rating,
+      avatar: rating.avatar ? asset(rating.avatar) : undefined,
+    })),
+  })),
 }));
 
 const [goods, setGoods] = createStore<GoodsGroup[]>(initialGoods);

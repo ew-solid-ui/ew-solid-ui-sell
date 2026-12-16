@@ -1,4 +1,5 @@
 import { EWImage } from 'ew-solid-ui';
+import { asset } from '../utils/asset';
 
 const SUPPORT_ICONS: Record<number, string> = {
   0: 'decrease',
@@ -19,7 +20,7 @@ export default function SupportIcon(props: SupportIconProps) {
   return (
     <EWImage
       class="support-icon"
-      src={`/assets/support/${icon()}@3x.png`}
+      src={asset(`/assets/support/${icon()}@3x.png`)}
       width={props.size ?? 16}
       height={props.size ?? 16}
       alt=""
